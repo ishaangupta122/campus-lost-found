@@ -82,7 +82,7 @@ export default function MainLayout() {
 
   const handleLogout = () => {
     logout()
-    navigate('/')
+    navigate('/login')
   }
 
   return (
@@ -123,11 +123,13 @@ export default function MainLayout() {
             className={`${menuOpen ? 'flex' : 'hidden'} fixed inset-x-0 top-16 bottom-0 z-40 flex-col justify-between gap-6 overflow-y-auto bg-card px-5 pt-2 pb-6 md:static md:flex md:flex-1 md:flex-row md:items-center md:justify-between md:gap-3 md:overflow-visible md:bg-transparent md:p-0 md:pl-10`}
           >
             <ul className="flex flex-col md:flex-row md:gap-5">
-              <li>
-                <NavLink to="/" end className={navLinkClass}>
-                  Browse
-                </NavLink>
-              </li>
+              {isAuthenticated && (
+                <li>
+                  <NavLink to="/" end className={navLinkClass}>
+                    Browse
+                  </NavLink>
+                </li>
+              )}
               {isStudent && (
                 <>
                   <li>

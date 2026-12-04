@@ -1,6 +1,6 @@
-import { Fragment, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 import Button from '../components/Button.jsx'
 import ItemCard from '../components/ItemCard.jsx'
@@ -37,15 +37,9 @@ function readView() {
 // The public list shows open items; "Returned" is the only other choice offered here.
 const STATUS_OPTIONS = [{ value: 'RETURNED', label: 'Returned' }]
 
-const STEPS = [
-  { title: 'Report', text: 'Post what you lost or found.' },
-  { title: 'Claim', text: 'Name a detail only you know.' },
-  { title: 'Collect', text: 'Admin approves, you collect.' },
-]
-
 export default function Home() {
   usePageTitle('')
-  const { isAuthenticated, isAdmin } = useAuth()
+  const { isAdmin } = useAuth()
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [storedView, setView] = useState(readView)
   // Only admins get the table view; everyone else always sees cards.
@@ -92,32 +86,6 @@ export default function Home() {
         )}
       </section>
 
-      {!isAuthenticated && (
-        <ol
-          aria-label="How it works"
-          className="flex flex-col gap-3 rounded-md border border-line bg-card px-5 py-4 lg:flex-row lg:items-center lg:justify-between"
-        >
-          {STEPS.map(({ title, text }, index) => (
-            <Fragment key={title}>
-              <li className="flex items-center gap-3">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="text-sm leading-5 font-semibold text-ink">{title}</p>
-                  <p className="text-sm leading-5 text-ink-soft">{text}</p>
-                </div>
-              </li>
-              {index < STEPS.length - 1 && (
-                <li aria-hidden="true" className="flex shrink-0 justify-start pl-1.5 text-primary lg:p-0">
-                  <ArrowRight size={22} className="hidden lg:block" />
-                  <ArrowDown size={22} className="lg:hidden" />
-                </li>
-              )}
-            </Fragment>
-          ))}
-        </ol>
-      )}
 
       <section id="items" className="flex flex-col gap-4">
         <ItemFilters

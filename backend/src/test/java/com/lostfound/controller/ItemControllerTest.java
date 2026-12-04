@@ -97,23 +97,29 @@ class ItemControllerTest {
     }
 
     @Test
-    void publicListNeedsNoToken() throws Exception {
+    void listWithoutTokenGives401() throws Exception {
         mockMvc.perform(get("/api/items"))
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void itemDetailWithoutTokenGives401() throws Exception {
+        mockMvc.perform(get("/api/items/1"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
     void missingItemGives404() throws Exception {
         when(itemService.getItem(99L)).thenThrow(new NoSuchElementException("Item 99 not found"));
 
-        mockMvc.perform(get("/api/items/99"))
+        mockMvc.perform(get("/api/items/99").with(loggedIn(1, "STUDENT")))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Item 99 not found"));
     }
 
     @Test
     void invalidTypeFilterGives400() throws Exception {
-        mockMvc.perform(get("/api/items").param("type", "BANANA"))
+        mockMvc.perform(get("/api/items").param("type", "BANANA").with(loggedIn(1, "STUDENT")))
                 .andExpect(status().isBadRequest());
     }
 }

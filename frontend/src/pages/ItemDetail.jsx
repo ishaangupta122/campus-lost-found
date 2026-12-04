@@ -46,7 +46,7 @@ const isActive = (item) => item.status === 'OPEN' || item.status === 'CLAIM_PEND
 
 export default function ItemDetail() {
   const { id } = useParams()
-  const { user, isAuthenticated, isAdmin, isStudent } = useAuth()
+  const { user, isAdmin, isStudent } = useAuth()
   const notify = useNotification()
   const navigate = useNavigate()
   const location = useLocation()
@@ -72,7 +72,7 @@ export default function ItemDetail() {
   if (error) return <ErrorMessage message={error} onRetry={reload} />
   if (!item) return null
 
-  const isOwner = isAuthenticated && user.id === item.reporterId
+  const isOwner = user.id === item.reporterId
   const active = isActive(item)
   const claimsOnThisItem = (myClaims ?? []).filter((claim) => claim.itemId === item.id)
   const latestClaim = claimsOnThisItem[0] // the backend lists newest first
@@ -177,15 +177,6 @@ export default function ItemDetail() {
                 </p>
               )}
 
-              {!isAuthenticated && (
-                <>
-                  <p className="text-sm text-ink-soft">Log in to claim this item.</p>
-                  <Button to="/login" state={{ from: `/items/${item.id}` }}>
-                    Log in to claim
-                  </Button>
-                </>
-              )}
-
               {isAdmin && (
                 <p className="text-sm text-ink-soft">Claims are submitted by students. Admins decide them in the admin area.</p>
               )}
@@ -242,11 +233,6 @@ export default function ItemDetail() {
                 Lost reports cannot be claimed. If you found it, report it as a found item and say where you left it.
                 The owner can then claim it.
               </p>
-              {!isAuthenticated && (
-                <Button to="/login" state={{ from: `/items/${item.id}` }} variant="secondary">
-                  Log in to help
-                </Button>
-              )}
               {isStudent && !isOwner && (
                 <Button to="/report" variant="secondary">
                   Report a found item

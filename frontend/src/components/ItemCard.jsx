@@ -10,14 +10,14 @@ import { formatDate } from '../utils/format.js'
 /**
  * Shows one ItemResponse from the backend. The title link stretches over the whole card
  * (after:absolute), so the card is one big click target. The button at the bottom sits
- * above that link: "Claim this item" ("Log in to claim" for guests) for a found item that is still
+ * above that link: "Claim this item" for a found item that is still
  * waiting for its owner, "View details" for everything else. The status badge is hidden for open
  * items, since that is the normal case.
  * children: optional action buttons that replace the default button (used on "My items", where the
  * status is always shown).
  */
 export default function ItemCard({ item, children }) {
-  const { user, isAuthenticated, isAdmin } = useAuth()
+  const { user, isAdmin } = useAuth()
   // Admins and the person who reported the item cannot claim it.
   const claimable =
     item.type === 'FOUND' &&
@@ -69,7 +69,7 @@ export default function ItemCard({ item, children }) {
               variant={claimable ? 'primary' : 'secondary'}
               className="w-full"
             >
-              {claimable ? (isAuthenticated ? 'Claim this item' : 'Log in to claim') : 'View details'}
+              {claimable ? 'Claim this item' : 'View details'}
             </Button>
           )}
         </div>

@@ -1,7 +1,7 @@
 # Campus Lost and Found: Backend
 
 Spring Boot REST API (Java 21, Maven, PostgreSQL, JWT) for reporting and claiming lost and found items.
-More detail: [workflow](../docs/WORKFLOW.md), [architecture](../docs/ARCHITECTURE.md) and [backend guide](../docs/BACKEND-GUIDE.md).
+More detail: [how the app works](../README.md#how-the-app-works) and [architecture](../ARCHITECTURE.md). Every item endpoint needs a login token; only register, login, health and picture files are open.
 
 ## Prerequisites
 
@@ -89,4 +89,4 @@ Request path: controller -> service -> repository -> database.
 
 ## Further reading
 
-[Workflow](../docs/WORKFLOW.md) · [Architecture](../docs/ARCHITECTURE.md) · [Backend guide](../docs/BACKEND-GUIDE.md)
+[How the app works](../README.md#how-the-app-works) · [Architecture](../ARCHITECTURE.md)

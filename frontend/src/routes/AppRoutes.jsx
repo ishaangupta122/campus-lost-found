@@ -22,14 +22,14 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        {/* Public */}
-        <Route index element={<Home />} />
-        <Route path="items/:id" element={<ItemDetail />} />
+        {/* Public: only the login and sign-up pages. Items are never shown to guests. */}
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 
-        {/* Any logged-in user */}
+        {/* Any logged-in user (student or admin) */}
         <Route element={<ProtectedRoute />}>
+          <Route index element={<Home />} />
+          <Route path="items/:id" element={<ItemDetail />} />
           <Route path="profile" element={<Profile />} />
         </Route>
 

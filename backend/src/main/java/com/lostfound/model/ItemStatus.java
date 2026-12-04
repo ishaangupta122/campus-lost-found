@@ -2,7 +2,7 @@ package com.lostfound.model;
 
 /**
  * OPEN -> CLAIM_PENDING -> RETURNED, or CLOSED by the owner/admin.
- * Each constant carries an "active" flag (active items are shown in the public list).
+ * Each constant carries an "active" flag (active items are shown in the main list).
  */
 public enum ItemStatus {
     OPEN(true),

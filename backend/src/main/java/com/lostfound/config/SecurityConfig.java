@@ -55,9 +55,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/google", "/api/health")
                         .permitAll()
-                        // "/my" must come before the public "/{id}" rule
-                        .requestMatchers(HttpMethod.GET, "/api/items/my").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/items", "/api/items/{id}").permitAll()
+                        // items are visible only to logged-in students and admins (no guest access)
                         // pictures are public so <img> works; uploading needs a login
                         .requestMatchers(HttpMethod.GET, "/api/uploads/files/{filename}").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

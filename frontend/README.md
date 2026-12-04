@@ -34,9 +34,9 @@ Keep port 5173: the backend's CORS allows only that origin (`CORS_ALLOWED_ORIGIN
 
 | URL | Who | What |
 |---|---|---|
-| `/` | everyone | Search, Lost/Found switch, filters, item cards |
-| `/items/:id` | everyone | Details; students claim found items; owners and admins manage the report |
-| `/login`, `/register` | guests | Email and password, or Google |
+| `/` | any user | Search, Lost/Found switch, filters, item cards |
+| `/items/:id` | any user | Details; students claim found items; owners and admins manage the report |
+| `/login`, `/register` | not logged in | Email and password, or Google |
 | `/report`, `/items/:id/edit` | students | Create or edit a report, with photo upload |
 | `/my-items`, `/my-claims` | students | Own reports and claims |
 | `/profile` | any user | Account details and recent activity |
@@ -45,7 +45,7 @@ Keep port 5173: the backend's CORS allows only that origin (`CORS_ALLOWED_ORIGIN
 | `/admin/items` | admins | All items with status tabs; close or mark returned |
 | `/admin/users` | admins | All users |
 
-Admins cannot report or claim items (the backend forbids it). Admin pages are linked from the navbar.
+Every page except `/login` and `/register` needs a login; there is no guest view. Admins cannot report or claim items (the backend forbids it). Admin pages are linked from the navbar.
 
 ## Project layout
 
@@ -67,7 +67,7 @@ src/
 
 - **API client** (`services/api.js`): one Axios instance. It adds `Authorization: Bearer <token>` and turns every error into `error.apiError = { status, message, fieldErrors }`.
 - **Login:** the JWT is kept in `localStorage` (`lf_token`). On load `AuthContext` calls `/api/auth/me` to restore the user, and a 401 on a protected call logs the user out.
-- **Route guards:** `ProtectedRoute` redirects guests to `/login` and wrong roles to their home page. This only hides pages; the backend enforces real access.
+- **Route guards:** `ProtectedRoute` redirects anyone not logged in to `/login` and wrong roles to their home page. This only hides pages; the backend enforces real access.
 - **Forms:** backend `fieldErrors` appear under the matching field; other errors show in a box or a toast.
 - **Photos:** `ImageUpload` posts to `POST /api/uploads` and keeps the returned path in the form.
 - **Styling:** Tailwind classes in the components. Colours (cream surfaces, brick-red accent) are defined once in `styles/global.css`. The site is light mode only.

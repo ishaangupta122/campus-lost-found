@@ -56,8 +56,10 @@ class ApplicationTests {
                 .andReturn().getResponse().getContentAsString();
         int itemId = JsonPath.read(itemJson, "$.id");
 
-        // Anyone can view it without logging in
-        mockMvc.perform(get("/api/items/" + itemId)).andExpect(status().isOk());
+        // Guests cannot see it; any logged-in user can
+        mockMvc.perform(get("/api/items/" + itemId)).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/items/" + itemId).header("Authorization", "Bearer " + claimantToken))
+                .andExpect(status().isOk());
 
         // The claimant claims it; the item becomes CLAIM_PENDING
         String claimJson = mockMvc.perform(post("/api/items/" + itemId + "/claims")
@@ -68,7 +70,7 @@ class ApplicationTests {
                 .andExpect(jsonPath("$.status").value("PENDING"))
                 .andReturn().getResponse().getContentAsString();
         int claimId = JsonPath.read(claimJson, "$.id");
-        mockMvc.perform(get("/api/items/" + itemId))
+        mockMvc.perform(get("/api/items/" + itemId).header("Authorization", "Bearer " + claimantToken))
                 .andExpect(jsonPath("$.status").value("CLAIM_PENDING"));
 
         // The same person cannot claim twice
@@ -110,7 +112,7 @@ class ApplicationTests {
     @Test
     void unknownItemGives404AndBadBodyGives400() throws Exception {
         String token = registerAndLogin("Someone");
-        mockMvc.perform(get("/api/items/999999999")).andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/items/999999999").header("Authorization", "Bearer " + token)).andExpect(status().isNotFound());
         mockMvc.perform(post("/api/items")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
